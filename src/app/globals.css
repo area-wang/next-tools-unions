@@ -1,26 +1,51 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+body { color: #162642; font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+button:not(:disabled) { cursor: pointer; }
+.shell { width: min(1080px, 92%); margin-inline: auto; }
+.hero {
+  padding: 38px 48px;
+  border-radius: 24px;
+  background: url(/toolbox.svg) right 5% center / 40% auto no-repeat, linear-gradient(110deg,#eaf3ff,#cfe5ff);
 }
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.hero h1 { font-size: clamp(28px, 3vw, 40px); font-weight: 800; letter-spacing: -.04em; }
+.hero p { color: #526782; margin: 6px 0 24px; }
+.search { display:flex; align-items:center; gap:12px; padding:0 18px; width:min(480px,55%); background:white; color:#72849c; box-shadow:0 5px 18px #27539d10; border-radius:14px; }
+.search input { flex:1; height:54px; min-width:0; outline:none; color:#192942; }
+.search:focus-within { outline:2px solid #4275f6; }
+kbd { border:1px solid #dae2ef; border-radius:6px; padding:1px 8px; font-size:14px; }
+.filters { display:flex; gap:10px; flex-wrap:wrap; margin:28px 0 32px; }
+.filters button { display:flex; align-items:center; gap:8px; padding:10px 18px; border-radius:24px; background:white; border:1px solid #e0e7f1; font-weight:500; font-size:15px; }
+.filters button:enabled:hover { border-color:#5586ff; }
+.filters button[aria-pressed=true] { background:#2463eb; color:white; border-color:transparent; }
+.filters button:disabled { background:transparent; color:#677992; border-style:dashed; }
+.filters small { font-size:11px; }
+.tool { position:relative; background:white; border:1px solid #e1e8f1; border-radius:18px; box-shadow:0 3px 8px #10295304; transition:.2s; }
+.tool:hover { border-color:#92b9fa; box-shadow:0 8px 20px #173b7d0d; }
+.tool a { display:flex; gap:18px; padding:26px; height:100%; border-radius:inherit; }
+.tile { display:grid; place-items:center; flex:none; width:58px; height:58px; border-radius:17px; }
+.blue { background:#e6efff; color:#2864e9; }
+.orange { background:#fff1de; color:#e87d19; }
+.purple { background:#f1eaff; color:#8550da; }
+.green { background:#dcf7ef; color:#009979; }
+.tool h3 { font-size:19px; font-weight:700; margin-right:30px; }
+.tool p { font-size:14px; color:#596b83; margin:7px 0 18px; }
+.tag { color:#54657c; background:#f3f6fa; font-size:12px; padding:4px 10px; border-radius:7px; }
+.tool button { position:absolute; right:12px; top:14px; padding:12px; color:#97a7bc; }
+.tool button:hover,.tool button[aria-pressed=true] { color:#e99a13; }
+.arrow { position:absolute; bottom:24px; right:25px; color:#879ab4; }
+.tool:hover .arrow { color:#2463eb; }
+@media(max-width:760px){
+  .hero { padding:24px 20px; background-size:145px,cover; background-position:right 0 top 12px,center; }
+  .hero p { font-size:13px; max-width:60%; margin-bottom:16px; }
+  .search { width:100%; }
+  .search input { height:46px; }
+  .filters { gap:6px; margin:20px 0; }
+  .filters button { padding:8px 11px; font-size:14px; gap:5px; }
+  .tool a { padding:20px 16px; gap:12px; }
+  .tile { width:44px; height:44px; border-radius:12px; }
+  .tile svg { width:24px; }
+  .tool h3 { font-size:17px; }
+  .tool button { right:4px; top:10px; }
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+@media(max-width:380px){ .hero { background-size:110px,cover; } .hero h1 {font-size:24px;} }

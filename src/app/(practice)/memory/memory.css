@@ -1,0 +1,39 @@
+.memory-stage {
+  background: linear-gradient(150deg,#edfbf6,#dbf1fa);
+  color: #17495a;
+  border-radius: 18px;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 16px;
+  padding: 24px 10px;
+  text-align: center;
+  min-height: 220px;
+  font-variant-numeric: tabular-nums;
+}
+.memory-stage p { font-size: 14px; }
+.memory-board, .memory-row, .memory-pad { display: grid; gap: 6px; width: 100%; }
+.memory-board { max-width: 260px; }
+.memory-row { max-width: 340px; }
+.memory-pad { margin-top: 16px; }
+.memory-board > *, .memory-row > span, .memory-pad button {
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  border: 1px solid #ccdfe7;
+  background: #fff;
+  font-size: 22px;
+  font-weight: 700;
+  position: relative;
+  min-height: 48px;
+  touch-action: manipulation;
+}
+.memory-board > * { aspect-ratio: 1; min-height: 0; }
+.memory-row > span { min-height: 62px; }
+.memory-row small { position: absolute; right: 4px; bottom: 0; font-size: 13px; }
+.memory-board .marked, .memory-board button[aria-pressed=true] { background: #08776b; color: white; border-color: #08776b; }
+.memory-board .missed { border: 2px dashed #08776b; }
+.memory-row .correct { border-color: #08776b; color: #08776b; }
+.memory-row .incorrect, .memory-board .incorrect { background: #fff2e4; border-color: #d97706; color: #9a3412; }
+.memory-pad button:enabled:hover, .memory-board button[aria-pressed=false]:enabled:hover { border-color: #08776b; background: #f0fdfa; }
+.memory .actions button:disabled, .memory-pad button:disabled { opacity: .5; }

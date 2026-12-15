@@ -1,0 +1,88 @@
+.practice-panel {
+  min-width: 0;
+  padding: clamp(16px, 2.2vw, 28px);
+  border-radius: 22px;
+  border: 1px solid #dee7f1;
+  background: white;
+  box-shadow: 0 4px 16px #16264205;
+}
+.diagram {
+  width: clamp(72px, 8vw, 92px);
+  aspect-ratio: 1;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: #eff6ff;
+  border-radius: 18px;
+  color: #345794;
+}
+.diagram svg:only-child:not(.lucide) { width: 95%; }
+.air { --accent: #215dd2; --tint: #e1efff; }
+.hum { --accent: #08776b; --tint: #d6f6e9; }
+.pace-options, .actions { display: flex; gap: 12px; }
+.pace-options { flex-wrap: wrap; margin-bottom: 18px; }
+.pace-options div {
+  display: flex;
+  flex: 1 auto;
+  padding: 4px;
+  background: #f1f5f9;
+  border-radius: 14px;
+}
+.pace-options button, .pace-options select {
+  flex: 1 auto;
+  white-space: nowrap;
+  padding: 9px 6px;
+  font-size: 14px;
+  border-radius: 10px;
+}
+.pace-options select { border: 1px solid #dae2ef; padding-inline: 12px; }
+.pace-options button[aria-pressed=true] {
+  color: var(--accent);
+  background: white;
+  font-weight: 600;
+  box-shadow: 0 1px 4px #1c385421;
+}
+.pace-scene {
+  border-radius: 18px;
+  background: radial-gradient(circle at 50% 47%, white, var(--tint));
+  color: #294063;
+}
+.orb {
+  position: relative;
+  margin: 8px auto;
+  width: min(84%, 280px);
+  color: var(--accent);
+}
+.petals { transform-origin: 130px 130px; transition: transform 60ms linear; }
+@media (prefers-reduced-motion: reduce) {
+  .petals { transform: scale(.9) !important; transition: none; }
+}
+.actions { margin-top: 20px; }
+.actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 20px;
+  border-radius: 14px;
+  font-weight: 600;
+  background: #eef3fa;
+}
+.actions button:first-child, .focus-actions button {
+  flex: 1;
+  color: white;
+  background: var(--accent, #6941c6);
+}
+.actions button:hover { filter: brightness(.94); }
+.practice button:focus-visible { outline: 3px solid #4088f4; outline-offset: 3px; }
+.drill-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(270px, 32vw, 340px);
+  gap: 24px;
+  border-radius: 18px;
+  padding: 20px 12px;
+  text-align: center;
+}
