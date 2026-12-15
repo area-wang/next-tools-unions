@@ -107,7 +107,7 @@ function Directory({ favorites }: { favorites: boolean }) {
       })}
     </div>
     {!visible.length && <div className="rounded-2xl bg-white p-10 text-center">
-      <p>{favorites && !saved.length ? "还没有收藏，点击工具卡片上的星标即可收藏。" : "没有找到符合条件的工具。"}</p>
+      <p>{favorites && !tools.some(t => saved.includes(t.href)) ? "还没有收藏，点击工具卡片上的星标即可收藏。" : "没有找到符合条件的工具。"}</p>
       <button className="mt-4 text-blue-700" onClick={() => {setQuery(""); setActive("全部工具");}}>清除筛选</button>
     </div>}
   </>;

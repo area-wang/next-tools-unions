@@ -1,7 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-	/* config options here */
+  async redirects() {
+    // Temporary redirects for the three private folders in the practice group.
+    return ["/thinking", "/focus", "/concentration"].map(source => ({
+      source, destination: "/", permanent: false,
+    }));
+  },
 };
 
 export default nextConfig;

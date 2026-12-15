@@ -74,3 +74,22 @@ test("反应时间统计不改变答题顺序，空记录不产生虚假成绩",
   assert.deepEqual(reactionStats(times), {best:180, median:230, average:334});
   assert.deepEqual(times, [230, 180, 250, 800, 210]);
 });
+
+import { techniques } from "../src/app/(practice)/techniques.ts";
+
+test("每个呼吸和放松模式都有图解和匹配的吸呼计时", () => {
+  for (const options of Object.values(techniques)) {
+    assert.equal(new Set(options.map(item => item.name)).size, 4);
+    for (const option of options) {
+      assert.equal(option.steps.length, 3);
+      assert.equal(option.tempos.length, 2);
+      for (const [inhale, exhale] of option.tempos) {
+        assert.ok(inhale > 0 && exhale >= inhale);
+        const phase = cycleAt(inhale * 1000, inhale, exhale, 5);
+        assert.equal(phase.breathingIn, false);
+        assert.equal(phase.seconds, exhale);
+        assert.equal(cycleAt((inhale + exhale) * 5000, inhale, exhale, 5).done, true);
+      }
+    }
+  }
+});

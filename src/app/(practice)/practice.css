@@ -86,3 +86,29 @@
   padding: 20px 12px;
   text-align: center;
 }
+.technique-picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.technique-picker button {
+  border: 1px solid #dce5ed;
+  border-radius: 12px;
+  padding: 11px 4px;
+  font-size: 14px;
+}
+.technique-picker button[aria-pressed=true] {
+  border-color: var(--accent);
+  background: var(--tint);
+  color: var(--accent);
+  font-weight: 600;
+}
+.technique-picker button:enabled:hover { border-color: var(--accent); }
+.technique-picker button:disabled:not([aria-pressed=true]) { color: #64748b; }
+@media (max-width: 550px) {
+  .technique-picker { grid-template-columns: repeat(2, 1fr); }
+  .pace-options { gap: 8px; }
+  .pace-options button, .pace-options select { font-size: 13px; padding-inline: 4px; }
+  .orb { width: min(75%, 235px); }
+}
